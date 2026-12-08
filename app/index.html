@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Background Remover</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%234f46e5'/%3E%3Cpath d='M9 22l5-7 4 5 3-3 3 5z' fill='white'/%3E%3Ccircle cx='21' cy='11' r='2.5' fill='white'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <h1>Background Remover</h1>
+      <p class="sub">Runs entirely on this computer. Your images are never uploaded.</p>
+    </div>
+    <div class="settings">
+      <label>Model
+        <select id="model">
+          <option value="fast">Fast (a few seconds)</option>
+          <option value="quality">Finest hair detail (slower)</option>
+        </select>
+      </label>
+      <label>Use
+        <select id="processor">
+          <option value="auto">Graphics card if available</option>
+          <option value="cpu">CPU only</option>
+        </select>
+      </label>
+    </div>
+  </header>
+
+  <div id="status" class="status" role="status" aria-live="polite">
+    <span id="status-text">Starting…</span>
+    <div id="progress" class="progress" hidden><div id="progress-bar"></div></div>
+  </div>
+
+  <main>
+    <label id="drop" class="drop" tabindex="0">
+      <input id="file" type="file" accept="image/png,image/jpeg,image/webp,image/bmp,image/gif,image/avif" multiple hidden>
+      <strong>Drop images here, click to choose, or paste (Ctrl+V)</strong>
+      <span>JPG, PNG, WEBP. You can add several at once.</span>
+    </label>
+
+    <div id="toolbar" class="toolbar" hidden>
+      <div class="bg-choice" role="radiogroup" aria-label="Background">
+        <span>Background:</span>
+        <button class="swatch checker active" data-bg="transparent" title="Transparent" aria-label="Transparent"></button>
+        <button class="swatch" data-bg="#ffffff" style="background:#ffffff" title="White" aria-label="White"></button>
+        <button class="swatch" data-bg="#000000" style="background:#000000" title="Black" aria-label="Black"></button>
+        <label class="swatch custom" title="Pick a colour" aria-label="Custom colour">
+          <input id="custom-color" type="color" value="#4f46e5">
+        </label>
+      </div>
+      <div class="actions">
+        <button id="download-all" class="primary">Download all</button>
+        <button id="clear">Clear</button>
+      </div>
+    </div>
+
+    <ul id="results" class="results"></ul>
+  </main>
+
+  <footer>
+    Tip: the AI model downloads once the first time (about 180 to 220 MB), then works offline.
+  </footer>
+
+  <template id="card-tpl">
+    <li class="card">
+      <div class="stage checker">
+        <img class="original" alt="Original image">
+        <img class="cutout" alt="Image with background removed" hidden>
+        <div class="busy"><div class="spinner"></div><span>Waiting…</span></div>
+      </div>
+      <div class="meta">
+        <span class="name"></span>
+        <span class="info"></span>
+      </div>
+      <div class="card-actions">
+        <button class="compare" disabled title="Hold to see the original">Hold to compare</button>
+        <button class="download primary" disabled>Download PNG</button>
+        <button class="remove" title="Remove from list" aria-label="Remove from list">✕</button>
+      </div>
+    </li>
+  </template>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
